@@ -1,0 +1,21 @@
+{
+  "name": "deafference-player",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline WebView player for the Deafference mobile app: avatar signing and on-device sign reading, built from the web engine.",
+  "scripts": {
+    "sync-assets": "node scripts/sync-assets.mjs",
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "dependencies": {
+    "three": "0.186.1"
+  },
+  "devDependencies": {
+    "@types/three": "0.186.0",
+    "esbuild": "0.28.2",
+    "typescript": "5.7.3"
+  }
+}

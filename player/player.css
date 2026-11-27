@@ -1,0 +1,73 @@
+/* The page is only a surface: every control is native Flutter around the WebView. */
+:root {
+  color-scheme: light dark;
+  --paper: #f4f2ed;
+  --ink: #0e1116;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--paper);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (prefers-color-scheme: dark) {
+  html,
+  body,
+  #root {
+    background: #181c23;
+  }
+}
+
+#stage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+#stage[hidden],
+#camera[hidden] {
+  display: none;
+}
+
+#camera {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: var(--ink);
+}
+
+/* Width and height are set from the video's aspect ratio (CameraReader.fitToVideo). */
+#camera .frame {
+  position: relative;
+}
+
+/* Selfie preview: mirrored for the signer. Landmarks are drawn unmirrored and the overlay is
+   mirrored the same way, so they line up; recognition always uses the unmirrored frames. */
+#video,
+#overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(-1);
+}
+
+#video {
+  object-fit: cover;
+}
+
+#overlay {
+  pointer-events: none;
+}

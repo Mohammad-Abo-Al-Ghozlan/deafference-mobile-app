@@ -1,0 +1,64 @@
+name: deafference_mobile
+description: >-
+  Deafference counter app: speech to signing avatar and signing to text, fully offline.
+  Nothing about the person using it leaves the device.
+publish_to: none
+
+# Keep in sync with AppConfig.appVersion (test/app_config_test.dart checks it).
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.6.0
+  flutter: ">=3.27.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  crypto: ^3.0.5
+  flutter_tts: ^4.0.2
+  http: ^1.2.2
+  path_provider: ^2.1.4
+  permission_handler: ">=11.3.1 <13.0.0"
+  shared_preferences: ^2.3.2
+  speech_to_text: ^7.0.0
+  webview_flutter: ^4.10.0
+  webview_flutter_android: ^4.0.0
+  webview_flutter_wkwebview: ^3.16.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+
+  # Flutter does not include sub-folders of an asset folder: every folder is listed.
+  assets:
+    - assets/player/
+    - assets/player/asl/
+    - assets/player/asl/models/
+    - assets/player/asl/sign-library/
+    - assets/player/asl/recognizer/
+    - assets/player/asl/mediapipe/0.5.1675471629/
+    - assets/licenses/
+
+  fonts:
+    - family: Geist
+      fonts:
+        - asset: assets/fonts/Geist-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Geist-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Geist-SemiBold.ttf
+          weight: 600
+    - family: IBMPlexSansArabic
+      fonts:
+        - asset: assets/fonts/IBMPlexSansArabic-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/IBMPlexSansArabic-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/IBMPlexSansArabic-SemiBold.ttf
+          weight: 600

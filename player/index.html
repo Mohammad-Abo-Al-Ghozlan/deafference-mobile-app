@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <!--
+      Offline page: everything comes from the app's own loopback server ('self').
+      'wasm-unsafe-eval' lets MediaPipe compile its WASM; 'unsafe-eval' is the fallback older
+      iOS WebKit needs for the same thing. No remote origin is allowed anywhere.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'unsafe-eval'; connect-src 'self' data: blob:; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; style-src 'self'; worker-src 'self' blob:; font-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>Deafference player</title>
+    <link rel="stylesheet" href="player.css" />
+  </head>
+  <body>
+    <main id="root">
+      <canvas id="stage" role="img" aria-label="Signing avatar"></canvas>
+      <section id="camera" hidden>
+        <div class="frame">
+          <video id="video" playsinline muted></video>
+          <canvas id="overlay" aria-hidden="true"></canvas>
+        </div>
+      </section>
+    </main>
+    <script src="player.js"></script>
+  </body>
+</html>

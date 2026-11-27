@@ -1,0 +1,17 @@
+* text=auto eol=lf
+
+*.glb binary
+*.wasm binary
+*.data binary
+*.bin binary
+*.gz binary
+*.tflite binary
+*.binarypb binary
+*.ttf binary
+*.png binary
+*.jpg binary
+
+# Generated: built from the web engine, or produced by tool/ scripts.
+assets/player/player.js linguist-generated=true
+lib/domain/matching/unicode_tables.dart linguist-generated=true
+test/fixtures/matcher_parity.json linguist-generated=true
